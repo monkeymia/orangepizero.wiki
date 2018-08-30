@@ -80,6 +80,21 @@ It seems per default the spi-nor is not enabled in the Armbian.
 
 The content of the flash can be written with the "sunxi-fel" tool.
 
+LED
+''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+According to the schematic: 
+
+======= ========== === ========= ========= ===========================
+CPU-PIN  Define    CFG Function  CPU Ball# GPIO-Port
+======= ========== === ========= ========= ===========================
+PA17    STATUS-LED 1   LED (red) C14       (1 -0) * 32 + 17 =  17
+PL10    PWR-LED    1   (green)   V2        (12 - 1) * 32 + 10 = 362
+======= ========== === ========= ========= ===========================
+
+Component: LED0805
+
+Software Support : like GPIO - more details - see:
+https://forum.armbian.com/topic/5956-trigger-led-on-orange-pi-zero-plus/
 
 Operating System
 ------------------------------------------------------------------------------
