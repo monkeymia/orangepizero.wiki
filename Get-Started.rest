@@ -1,0 +1,66 @@
+Getting Started
+==============================================================================
+
+Prerequisites
+------------------------------------------------------------------------------
+
+1) Hardware (Orange Pi Zero)
+2) Power Supply (5V DC, 2 Ampere) with USB Type B (micro)
+   Note: Supply via USB works for the Getting Started, but is no long 
+   term solution.
+3) Ethernet cable
+4) Dynamic Host Configuration Protocol (DHCP) Server
+5) micro SD-Card (4+ GByte) (and SD-card adapter)
+6) PC with software to flash a image to a SD-card
+7) Armbian image. Currently Armbian provides pre-build images:
+
+   * Armbian Bionic  (based on Ubuntu 18.04 code name "Bionic Beaver")
+   * Armbian Stretch (based on Debian 9 code name "Stretch"/ Ubuntu 16.04 code name "Xenial Xerus")
+   
+8) Software to uncompress 7-zip archive; Armbian recommends:  http://www.7-zip.org/
+9) PC with software to login on target with secure shell (ssh)
+   
+Setup 
+------------------------------------------------------------------------------
+
+1) Download Armbian Bionic Armbian_5.59_Orangepizero_Ubuntu_bionic_next_4.14.65.7z
+2) Put image on SD-Card 
+
+   * Armbian recommends: https://www.etcher.io/
+   * Other software for Windows: Win32 Disk Imager  https://sourceforge.net/projects/win32diskimager/
+   
+3) Insert SD-Card
+4) connect Ethernet to DHCP server
+5) connect PC with ssh to DHCP server
+6) Power on target.  The green onboard LED should be on. Both LED of 
+   Ethernet Port should be on.
+7) Wait 1 minute 
+8) lockup assigned IP-address 
+9) login via ssh on target. 
+10) change settings (see below)
+
+Troubleshooting
+''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+
+* If the red LED starts blinking then indicates heartbeat i.e. the target 
+  has booted and the kernel is running. = The SD-card was detected. 
+  
+* If no Ethernet link then double check if you have downloaded the correct 
+  image. If it does not match the hardware then the Ethernet is not 
+  initialized.
+
+* Check sha256sum of the image and flash the image again to the SD-Card. 
+  Please do not forget to do a safe eject/remove of the SD-Card.
+
+First login on Target
+------------------------------------------------------------------------------
+Steps:
+
+1) Check Connection i.e. ping <ip-address>
+2) ssh <ip-address>
+
+   username name: root 
+   
+   password: 1234
+
+3) change password (US-Keyboard setting)
