@@ -94,6 +94,8 @@ More information :
 
 *  `Initial-Setup-of-hardware-with-Armbian`_
 *  `Linux-System-Information`_
+*  `Armbian-System-Information`_
 
 .. _Initial-Setup-of-hardware-with-Armbian: Initial-Setup-of-hardware-with-Armbian
 .. _Linux-System-Information : Linux-System-Information
+.. _Armbian-System-Information : Armbian-System-Information
