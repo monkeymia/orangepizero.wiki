@@ -172,5 +172,40 @@ Example:
   Serial          : 02c0004253b93432
   demonstrator@orangepizero:~$
 
+Kernel Version
+------------------------------------------------------------------------------
+command uname provides system information about kernel.
+
+Example:
+
+::
+
+  demonstrator@orangepizero:~$ uname -a
+  Linux orangepizero 4.14.65-sunxi #68 SMP Tue Aug 21 19:57:06 CEST 2018 armv7l armv7l armv7l GNU/Linux
+  demonstrator@orangepizero:~$ uname -r
+  4.14.65-sunxi
+  demonstrator@orangepizero:~$  uname -m
+  armv7l
+  demonstrator@orangepizero:~$
 
 
+Debian package architecture
+------------------------------------------------------------------------------
+Debian fully supports three ports to different flavours of little-endian 
+ARM hardware (https://www.debian.org/ports/arm/):
+
+* The ARM EABI (armel) port targets a range of older 32-bit ARM devices, 
+  particularly those used in NAS hardware and a variety of *plug computers.
+* The newer ARM hard-float (armhf) port supports newer, more powerful 
+  32-bit devices using version 7 of the ARM architecture specification.
+* The 64-bit ARM (arm64) port supports the latest 64-bit ARM-powered devices.
+
+Example:
+
+::
+
+  demonstrator@orangepizero:~$ dpkg --print-architecture
+  armhf
+  demonstrator@orangepizero:~$
+
+=> ARM Hard Float
