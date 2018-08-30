@@ -65,7 +65,7 @@ In short the steps are:
 
 3) change password (US-Keyboard setting)
 
-Example 
+Example Output
 '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
 Assuming the DHCP server has assigned IP-Address 192.168.2.11 then 
 you can connect with command :
@@ -160,3 +160,51 @@ The terminal output looks like :
     Please use this account for your daily work from now on.
 
     root@orangepizero:~# 
+
+Configure target
+------------------------------------------------------------------------------
+
+Date
+''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+It seems the system date is wrong. The root can change it with command 
+
+::
+  date +%Y%m%d -s "20180831"
+
+Example output : 
+::
+
+  root@orangepizero:~# date
+  Tue Aug 21 20:35:41 UTC 2018
+  root@orangepizero:~# date +%Y%m%d -s "20180831"
+  20180831
+  root@orangepizero:~# date
+  Fri Aug 31 00:00:04 UTC 2018
+  root@orangepizero:~# 
+
+Date
+''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+
+Static Ethernet IP Address
+------------------------------------------------------------------------------
+Steps to assign static Ethernet 192.18.2.240 with 
+Network Monitor Command Line Interface : 
+
+::
+
+  nmcli con add con-name "static-eth0" ifname eth0 type ethernet ip4 192.168.2.240/24 gw4 10.10.10.1
+  nmcli con mod "static-eth0" ipv4.dns "192.168.2.1,8.8.8.8"
+  nmcli con up "static-eth0" iface eth0
+  reboot now
+  ping 192.168.2.240
+
+Example output : 
+::
+
+  root@orangepizero:~# nmcli con add con-name "static-eth0" ifname eth0 type ethernet ip4 192.168.2.240/24 gw4 10.10.10.1
+  Connection 'static-eth0' (10bfb697-f23b-48ea-bfcd-86077890aca9) successfully added.
+  root@orangepizero:~# nmcli con mod "static-eth0" ipv4.dns "192.168.2.1,8.8.8.8"
+  root@orangepizero:~# nmcli con up "static-eth0" iface eth0
+  Unknown parameter: iface
+  Unknown parameter: eth0
+
