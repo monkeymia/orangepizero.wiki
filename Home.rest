@@ -8,10 +8,58 @@ H2 SoC.
 
 Homepage: http://www.orangepi.org/orangepizero/
 
+User Manual, Offical Builds, Source code to offical builds, schemantics can be 
+found in the cloud: 
+
+1) goto homepage
+2) click on menu Resources>Downloads
+3) scroll to Orange Pi Zero
+4) click on Downlaod User Manual
+
 Hardware
 ------------------------------------------------------------------------------
-
+Homepage: http://www.orangepi.org/downloadresources/
 Homepage: http://linux-sunxi.org/Xunlong_Orange_Pi_Zero
+
+Power Supply
+''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+The schematic indicates the power supply must provide 5VDC, 2A. 
+
+From hardware point of view exits following options : 
+
+* USB micro
+
+  In general USB does not provide 2 A. All kind of troubles - more details see
+  http://linux-sunxi.org/Powering_the_boards_and_accessories#Power_connectors
+
+* Expansion Port pin headers 
+
+  * pin 2 and 4: +5VDC
+  * pin 6 : Ground
+
+  http://linux-sunxi.org/Xunlong_Orange_Pi_Zero#Expansion_Port
+
+* Power over Ethernet (Per default disabled)
+
+  In short requires soldering, implements only passive mode and 
+  is incompatible to the standard i.e.  the Orange Pi Zero 
+  does not work with switches implementing PoE/PoE+
+  
+  http://linux-sunxi.org/Powering_the_boards_and_accessories#Power_connectors
+
+  http://linux-sunxi.org/Xunlong_Orange_Pi_Zero
+
+
+SPI-NOR Flash
+''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+The SPI-NOR flash is located on the bottom side (see homepage). 
+According to http://linux-sunxi.org/Orange_Pi_Zero the size of the flash is 
+16 Mbit (2 MByte)
+
+It seems per default the spi-nor is not enabled in the Armbian. 
+
+The content of the flash can be written with the "sunxi-fel" tool.
+
 
 Operating System
 ------------------------------------------------------------------------------
