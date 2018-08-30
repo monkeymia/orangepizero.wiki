@@ -1,0 +1,68 @@
+Armbian System Information
+==============================================================================
+This page lists Armbian- and OrangePi-Zero-specific commands.
+
+sunxi-fel
+-----------------------------------------------------------------------------
+Main program, which provides a script interface for talking to FEL.
+
+http://linux-sunxi.org/Sunxi-tools#sunxi-fel_and_helpers
+
+::
+
+  demonstrator@orangepizero:~$ sunxi-fel ver
+  ERROR: Allwinner USB FEL device not found!
+  demonstrator@orangepizero:~$
+
+armbianmonitor
+-----------------------------------------------------------------------------
+Source: 
+https://github.com/armbian/build/blob/master/packages/bsp/common/usr/bin/armbianmonitor
+
+Usage : 
+
+::
+
+  demonstrator@orangepizero:~$ /usr/bin/armbianmonitor --help
+  /usr/bin/armbianmonitor: illegal option -- -
+  Usage: armbianmonitor [-h] [-b] [-c $path] [-d $device] [-D] [-m] [-p] [-r] [-u]
+
+  ############################################################################
+  Use armbianmonitor for the following tasks:
+  armbianmonitor -c /path/to/test performs disk health/performance tests
+  armbianmonitor -d monitors writes to $device
+  armbianmonitor -D tries to upload debug disk info to improve armbianmonitor
+  armbianmonitor -m provides simple CLI monitoring - scrolling output
+  armbianmonitor -M provides simple CLI monitoring - fixed-line output
+  armbianmonitor -n provides simple CLI network monitoring - scrolling output
+  armbianmonitor -N provides simple CLI network monitoring - fixed-line output
+  armbianmonitor -p tries to install cpuminer for performance measurements
+  armbianmonitor -r tries to install RPi-Monitor
+  armbianmonitor -u tries to upload armbian-hardware-monitor.log for support purposes
+  armbianmonitor -v tries to verify installed package integrity
+  armbianmonitor -z runs a quick 7-zip benchmark to estimate CPU performance
+ ############################################################################
+ demonstrator@orangepizero:~$ 
+
+Example : 
+
+::
+
+  demonstrator@orangepizero:~$ sudo /usr/bin/armbianmonitor -m
+  [sudo] password for demonstrator: 
+  Stop monitoring using [ctrl]-[c]
+  Time        CPU    load %cpu %sys %usr %nice %io %irq   CPU  C.St.
+
+  20:09:53: 1200MHz  0.00   1%   0%   0%   0%   0%   0% 44.3°C  0/8
+  20:09:59:  240MHz  0.00   0%   0%   0%   0%   0%   0% 44.8°C  0/8
+  20:10:04:  240MHz  0.07   1%   1%   0%   0%   0%   0% 44.8°C  0/8
+  20:10:09: 1200MHz  0.07   2%   1%   1%   0%   0%   0% 46.1°C  0/8
+  20:10:14:  240MHz  0.06   0%   0%   0%   0%   0%   0% 44.2°C  0/8
+  20:10:20:  240MHz  0.06   1%   0%   0%   0%   0%   0% 45.4°C  0/8^C
+  demonstrator@orangepizero:~$ 
+
+
+
+
+
+
