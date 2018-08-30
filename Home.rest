@@ -21,9 +21,28 @@ Hardware
 Homepage: http://www.orangepi.org/downloadresources/
 Homepage: http://linux-sunxi.org/Xunlong_Orange_Pi_Zero
 
+CPU
+''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+The CPU is a H2 Quad-core Cortex-A7 H.265/HEVC 1080P.
+
+The H2+ SoC is featureless H3 (no Gbit Ethernet MAC and no 4K HDMI output). 
+
 Power Supply
 ''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
 The schematic indicates the power supply must provide 5VDC, 2A. 
+The schematic indicates that the power tree uses following voltage 
+regulators : 
+
+======== =============== ==========
+Module   Regulator       Spec
+======== =============== ==========
+AVCC/RTC SY8008B         3.3V/300mA
+DRAM     SY8008B         1.5V/1A
+SYSTEM   SY8089A         1.2V/2A 
+VCC-CPUX SY8113B         1.3V/3A
+VCC-IO   SY8008B         3.3V/0.8A
+VCC-WIFI PST73133BETV    3.3V/0.8A
+======== =============== ==========
 
 From hardware point of view exits following options : 
 
