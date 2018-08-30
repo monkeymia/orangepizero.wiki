@@ -19,6 +19,7 @@ found in the cloud:
 Hardware
 ------------------------------------------------------------------------------
 Homepage: http://www.orangepi.org/downloadresources/
+
 Homepage: http://linux-sunxi.org/Xunlong_Orange_Pi_Zero
 
 CPU
