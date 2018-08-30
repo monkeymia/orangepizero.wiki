@@ -182,11 +182,8 @@ Example output :
   Fri Aug 31 00:00:04 UTC 2018
   root@orangepizero:~# 
 
-Date
-''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-
 Static Ethernet IP Address
-------------------------------------------------------------------------------
+''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
 Steps to assign static Ethernet 192.18.2.240 with 
 Network Monitor Command Line Interface : 
 
