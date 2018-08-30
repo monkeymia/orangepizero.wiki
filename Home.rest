@@ -22,6 +22,8 @@ Minimal Debian based Linux with powerful configurator and software installer.
 
 Homepage: https://www.armbian.com/orange-pi-zero/
 
-More information: 
+More information : 
 
-* `Initial Setup of hardware with Armbian`_
+*  `Initial-Setup-of-hardware-with-Armbian`_
+
+.. _Initial-Setup-of-hardware-with-Armbian: Initial-Setup-of-hardware-with-Armbian
