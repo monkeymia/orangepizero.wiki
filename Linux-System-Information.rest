@@ -1,0 +1,101 @@
+Linux System Information
+==============================================================================
+After initial setup it might be helpful to get an overview about the target 
+and operating system. 
+
+OS identification
+------------------------------------------------------------------------------
+The /etc/os-release and /usr/lib/os-release files contain operating system 
+identification data.
+
+Example: 
+
+::
+
+  demonstrator@orangepizero:~$ cat /etc/os-release 
+  NAME="Ubuntu"
+  VERSION="18.04.1 LTS (Bionic Beaver)"
+  ID=ubuntu
+  ID_LIKE=debian
+  PRETTY_NAME="Ubuntu 18.04.1 LTS"
+  VERSION_ID="18.04"
+  HOME_URL="https://www.ubuntu.com/"
+  SUPPORT_URL="https://help.ubuntu.com/"
+  BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+  PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+  VERSION_CODENAME=bionic
+  UBUNTU_CODENAME=bionic
+  demonstrator@orangepizero:~$ 
+
+Disk Space
+------------------------------------------------------------------------------
+df is a standard Unix command used to display the amount of available disk 
+space for file systems on which the invoking user has appropriate read access. 
+
+Example: 
+
+::
+
+  demonstrator@orangepizero:~$ df -h 
+  Filesystem      Size  Used Avail Use% Mounted on
+  udev            211M     0  211M   0% /dev
+  tmpfs            50M  2.7M   47M   6% /run
+  /dev/mmcblk0p1   15G  766M   14G   6% /
+  tmpfs           247M     0  247M   0% /dev/shm
+  tmpfs           5.0M     0  5.0M   0% /run/lock
+  tmpfs           247M     0  247M   0% /sys/fs/cgroup
+  tmpfs           247M  4.0K  247M   1% /tmp
+  /dev/zram0       49M  816K   45M   2% /var/log
+  tmpfs            50M     0   50M   0% /run/user/1000
+  demonstrator@orangepizero:~$ 
+
+Network Interface 
+------------------------------------------------------------------------------
+ifconfig is a system administration utility in Unix-like operating systems 
+for network interface configuration. 
+
+Example : 
+
+:: 
+
+  demonstrator@orangepizero:~$ ifconfig 
+  eth0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
+        inet 192.168.2.240  netmask 255.255.255.0  broadcast 192.168.2.255
+        inet6 fe80::b39b:f6a5:d1df:2100  prefixlen 64  scopeid 0x20<link>
+        ether 02:42:53:b9:34:32  txqueuelen 1000  (Ethernet)
+        RX packets 1011  bytes 70265 (70.2 KB)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 864  bytes 51433 (51.4 KB)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+        device interrupt 37  
+
+  lo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536
+        inet 127.0.0.1  netmask 255.0.0.0
+        inet6 ::1  prefixlen 128  scopeid 0x10<host>
+        loop  txqueuelen 1000  (Local Loopback)
+        RX packets 1050  bytes 84000 (84.0 KB)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 1050  bytes 84000 (84.0 KB)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+
+  wlan0: flags=4099<UP,BROADCAST,MULTICAST>  mtu 1500
+        ether 12:42:53:b9:34:32  txqueuelen 1000  (Ethernet)
+        RX packets 0  bytes 0 (0.0 B)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 0  bytes 0 (0.0 B)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+
+System Memory Information 
+------------------------------------------------------------------------------
+The file /proc/meminfo reports a large amount of valuable information 
+about the system's RAM usage.
+
+Example: 
+
+::
+
+  demonstrator@orangepizero:~$ cat /proc/meminfo
+  MemTotal:         505152 kB
+  MemFree:          346116 kB
+  MemAvailable:     438372 kB
+  Buffers:            8668 kB
