@@ -1,0 +1,23 @@
+Orange Pi Zero
+==============================================================================
+
+Introduction
+------------------------------------------------------------------------------
+Orange Pi Zero is an open-source single-board computer. It uses the AllWinner H2 SoC. 
+
+Homepage: http://www.orangepi.org/orangepizero/
+
+Hardware
+------------------------------------------------------------------------------
+
+Homepage: http://linux-sunxi.org/Xunlong_Orange_Pi_Zero
+
+Operating System
+------------------------------------------------------------------------------
+
+Armbian
+''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+Minimal Debian based Linux with powerful configurator and software installer.
+
+Homepage: https://www.armbian.com/orange-pi-zero/
+
