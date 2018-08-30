@@ -54,7 +54,7 @@ Troubleshooting
 
 First login on Target
 ------------------------------------------------------------------------------
-Steps:
+In short the steps are:
 
 1) Check Connection i.e. ping <ip-address>
 2) ssh <ip-address>
@@ -64,3 +64,99 @@ Steps:
    password: 1234
 
 3) change password (US-Keyboard setting)
+
+Example 
+'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+Assuming the DHCP server has assigned IP-Address 192.168.2.11 then 
+you can connect with command :
+
+::
+
+  ssh root@192.168.2.11
+  
+The target executes the configuration wizard. The user has to specify :
+
+1) A new root password
+2) name of the user  (for example "demonstrator")
+3) password  of the user 
+
+The terminal output looks like :
+
+::
+
+    root@192.168.2.11's password: 
+    You are required to change your password immediately (root enforced)
+      ___                               ____  _   _____              
+     / _ \ _ __ __ _ _ __   __ _  ___  |  _ \(_) |__  /___ _ __ ___  
+    | | | | '__/ _` | '_ \ / _` |/ _ \ | |_) | |   / // _ \ '__/ _ \ 
+    | |_| | | | (_| | | | | (_| |  __/ |  __/| |  / /|  __/ | | (_) |
+     \___/|_|  \__,_|_| |_|\__, |\___| |_|   |_| /____\___|_|  \___/ 
+                           |___/                                     
+
+    Welcome to ARMBIAN 5.59 stable Ubuntu 18.04.1 LTS 4.14.65-sunxi   
+    System load:   0.08 0.02 0.01  	Up time:       29 min		
+    Memory usage:  10 % of 493MB  	IP:            192.168.2.11
+    CPU temp:      44°C           	
+    Usage of /:    5% of 15G    	
+
+    [ General system configuration (beta): armbian-config ]
+
+    New to Armbian? Check the documentation first: https://docs.armbian.com
+    Changing password for root.
+    (current) UNIX password: 
+    Enter new UNIX password: 
+    Retype new UNIX password: 
+
+    Thank you for choosing Armbian! Support: www.armbian.com
+
+    Creating a new user account. Press <Ctrl-C> to abort
+
+    Please provide a username (eg. your forename): 
+    Please provide a username (eg. your forename): demonstrator
+    Trying to add user demonstrator
+    perl: warning: Setting locale failed.
+    perl: warning: Please check that your locale settings:
+        LANGUAGE = "en_US.UTF-8",
+        LC_ALL = (unset),
+        LC_MEASUREMENT = "de_AT.UTF-8",
+        LC_PAPER = "de_AT.UTF-8",
+        LC_MONETARY = "de_AT.UTF-8",
+        LC_NAME = "de_AT.UTF-8",
+        LC_ADDRESS = "de_AT.UTF-8",
+        LC_NUMERIC = "de_AT.UTF-8",
+        LC_MESSAGES = "en_US.UTF-8",
+        LC_TELEPHONE = "de_AT.UTF-8",
+        LC_IDENTIFICATION = "de_AT.UTF-8",
+        LC_TIME = "de_AT.UTF-8",
+        LANG = "en_US.UTF-8"
+        are supported and installed on your system.
+    perl: warning: Falling back to a fallback locale ("en_US.UTF-8").
+    Adding user `demonstrator' ...
+    Adding new group `demonstrator' (1000) ...
+    Adding new user `demonstrator' (1000) with group `demonstrator' ...
+    Creating home directory `/home/demonstrator' ...
+    Copying files from `/etc/skel' ...
+    Enter new UNIX password: 
+    perl: warning: Falling back to a fallback locale ("en_US.UTF-8").
+    Adding user `demonstrator' ...
+    Adding new group `demonstrator' (1000) ...
+    Adding new user `demonstrator' (1000) with group `demonstrator' ...
+    Creating home directory `/home/demonstrator' ...
+    Copying files from `/etc/skel' ...
+    Enter new UNIX password: 
+    Retype new UNIX password: 
+    passwd: password updated successfully
+    Changing the user information for demonstrator
+    Enter the new value, or press ENTER for the default
+        Full Name []: 
+    Enter the new value, or press ENTER for the default
+        Full Name []: 
+        Room Number []: 
+        Work Phone []: 
+        Home Phone []: 
+        Other []: 
+    Is the information correct? [Y/n] 
+    Dear demonstrator, your account demonstrator has been created and is sudo enabled.
+    Please use this account for your daily work from now on.
+
+    root@orangepizero:~# 
