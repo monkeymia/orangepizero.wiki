@@ -1,0 +1,38 @@
+Hardware GPIO
+==============================================================================
+
+Introduction
+------------------------------------------------------------------------------
+The general-purpose input/output (GPIO) pins are supported in the Kernel. 
+From User-Space there are following options to access/control the GPIO pins:
+
+* libraries are using /dev/mem to do a "mmap" directly to SoC registers 
+(located at 0x01C20800), which is faster and allows also to access to 
+Pn_PUL0/Pn_PUL1 registers. This solution is hardware-specific
+
+* sysfs interface (/sys/class/gpio) to access GPIOs.
+Since linux 4.8 the GPIO sysfs interface is deprecated. 
+
+* Since linux 4.8 User space should use the character device instead. 
+This library encapsulates the ioctl calls and data structures behind 
+a straightforward API.
+https://git.kernel.org/pub/scm/libs/libgpiod/libgpiod.git/tree/README
+
+Other pages
+------------------------------------------------------------------------------
+* https://forum.armbian.com/topic/5956-trigger-led-on-orange-pi-zero-plus/
+* https://forum.armbian.com/topic/5662-pygpio-a-more-general-python-gpio-library/
+* https://forum.armbian.com/topic/5655-armbianio-api-proposal/
+
+
+LED
+''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+According to the schematic: 
+
+======= ========== === ========= ========= ===========================
+CPU-PIN  Define    CFG Function  CPU Ball# GPIO-Port
+======= ========== === ========= ========= ===========================
+PA17    STATUS-LED 1   LED (red) C14       (1 -0) * 32 + 17 =  17
+PL10    PWR-LED    1   (green)   V2        (12 - 1) * 32 + 10 = 362
+======= ========== === ========= ========= ===========================
+
