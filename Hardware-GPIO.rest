@@ -18,12 +18,20 @@ This library encapsulates the ioctl calls and data structures behind
 a straightforward API.
 https://git.kernel.org/pub/scm/libs/libgpiod/libgpiod.git/tree/README
 
-Armbian
+LED
 ------------------------------------------------------------------------------
+According to the schematic, Component: LED0805
+
+Connection to CPU:
+======= ========== === ========= ========= ===========================
+CPU-PIN  Define    CFG Function  CPU Ball# GPIO-Port (sysfs Interface)
+======= ========== === ========= ========= ===========================
+PA17    STATUS-LED 1   LED (red) C14       (1 -0) * 32 + 17 =  17
+PL10    PWR-LED    1   (green)   V2        (12 - 1) * 32 + 10 = 362
+======= ========== === ========= ========= ===========================
 
 Installation
-''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-
+------------------------------------------------------------------------------
 Install software support:
 
 ::
@@ -178,6 +186,27 @@ gpioset
   gpioset: error reading GPIO values: Device or resource busy
 
 Note: There are a couple of optional arguments (for example mode, background, ...)
+
+LEDs
+------------------------------------------------------------------------------
+Explanation about the heartbeat logic : 
+https://forum.armbian.com/topic/6306-orange-pi-zero-h2-status-led/
+
+In short available LEDs:
+
+::
+
+  ls -l /sys/class/leds
+  total 0
+  lrwxrwxrwx 1 root root 0 Jan  1  1970 orangepi:green:pwr -> ../../devices/platform/leds/leds/orangepi:green:pwr
+  lrwxrwxrwx 1 root root 0 Jan  1  1970 orangepi:red:status -> ../../devices/platform/leds/leds/orangepi:red:status
+  demonstrator@orangepizero:~$
+
+::
+
+  more /sys/class/leds/orangepi\:red\:status/trigger
+  more /sys/class/leds/orangepi\:green\:pwr/trigger
+
 
 Other pages
 ------------------------------------------------------------------------------
