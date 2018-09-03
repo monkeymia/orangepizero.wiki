@@ -18,18 +18,6 @@ This library encapsulates the ioctl calls and data structures behind
 a straightforward API.
 https://git.kernel.org/pub/scm/libs/libgpiod/libgpiod.git/tree/README
 
-LED
-------------------------------------------------------------------------------
-According to the schematic, Component: LED0805
-
-Connection to CPU:
-======= ========== === ========= ========= ===========================
-CPU-PIN  Define    CFG Function  CPU Ball# GPIO-Port (sysfs Interface)
-======= ========== === ========= ========= ===========================
-PA17    STATUS-LED 1   LED (red) C14       (1 -0) * 32 + 17 =  17
-PL10    PWR-LED    1   (green)   V2        (12 - 1) * 32 + 10 = 362
-======= ========== === ========= ========= ===========================
-
 Installation
 ------------------------------------------------------------------------------
 Install software support:
@@ -189,8 +177,25 @@ Note: There are a couple of optional arguments (for example mode, background, ..
 
 LEDs
 ------------------------------------------------------------------------------
-Explanation about the heartbeat logic : 
-https://forum.armbian.com/topic/6306-orange-pi-zero-h2-status-led/
+
+Light Emitting Diode (LED)
+------------------------------------------------------------------------------
+
+* According to the schematic, Component: LED0805
+
+* Connection to CPU:
+
+======= ========== === ========= ========= ===========================
+CPU-PIN  Define    CFG Function  CPU Ball# GPIO-Port (sysfs Interface)
+======= ========== === ========= ========= ===========================
+PA17    STATUS-LED 1   LED (red) C14       (1 -0) * 32 + 17 =  17
+PL10    PWR-LED    1   (green)   V2        (12 - 1) * 32 + 10 = 362
+======= ========== === ========= ========= ===========================
+
+In the past handled like Output GPIO (sysfs Interface). 
+
+Now LED are handled within Kernel and the LED controlled via triggers
+("events"). https://www.kernel.org/doc/Documentation/leds/leds-class.txt
 
 In short available LEDs:
 
@@ -209,6 +214,8 @@ Introspect triggers :
   more /sys/class/leds/orangepi\:red\:status/trigger
   more /sys/class/leds/orangepi\:green\:pwr/trigger
 
+returns 
+
 ::
 
   [none] rc-feedback 
@@ -220,8 +227,29 @@ Introspect triggers :
   default-on panic mmc1 rfkill-any rfkill0 
   phy0rx phy0tx phy0assoc phy0radio 0.1:01:100Mbps 0.1:01:10Mbps
 
-Implementation (source code): 
-https://elixir.bootlin.com/linux/v4.14.65/source/drivers/leds/trigger/
+Change trigger with:
+
+::
+ 
+  demonstrator@orangepizero:/sys/class/leds/orangepi:green:pwr$ sudo sh -c "echo heartbeat > trigger"
+  demonstrator@orangepizero:/sys/class/leds/orangepi:green:pwr$ cat trigger
+
+
+[none] indicates direct control:
+
+:: 
+
+  demonstrator@orangepizero:~$ cd /sys/class/leds/orangepi\:red\:status/
+  demonstrator@orangepizero:/sys/class/leds/orangepi:red:status$ ls
+  brightness  device  max_brightness  power  subsystem  trigger  uevent
+  demonstrator@orangepizero:/sys/class/leds/orangepi:red:status$ cat brightness
+  0
+  demonstrator@orangepizero:/sys/class/leds/orangepi:red:status$ sudo sh -c "echo 1 > brightness"
+  demonstrator@orangepizero:/sys/class/leds/orangepi:red:status$ sudo sh -c "echo 0 > brightness"
+  demonstrator@orangepizero:/sys/class/leds/orangepi:red:status$
+  demonstrator@orangepizero:/sys/class/leds$ cd ../orangepi\:green\:pwr/
+  demonstrator@orangepizero:/sys/class/leds/orangepi:green:pwr$ cat brightness
+  255
 
 Other pages
 ------------------------------------------------------------------------------
