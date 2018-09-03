@@ -18,6 +18,167 @@ This library encapsulates the ioctl calls and data structures behind
 a straightforward API.
 https://git.kernel.org/pub/scm/libs/libgpiod/libgpiod.git/tree/README
 
+Armbian
+------------------------------------------------------------------------------
+
+Installation
+''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+
+Install software support:
+
+::
+
+  sudo apt install gpiod
+  sudo apt install libgpiod-dev
+
+Installs:
+
+::
+
+  /usr/bin/gpiodetect
+  /usr/bin/gpiofind
+  /usr/bin/gpioget
+  /usr/bin/gpioinfo
+  /usr/bin/gpiomon
+  /usr/bin/gpioset
+  /usr/lib/arm-linux-gnueabihf/libgpiod.so
+
+Source code: https://github.com/brgl/libgpiod
+
+Default Output
+------------------------------------------------------------------------------
+
+gpiofind
+''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+
+::
+
+  sudo gpiodetect
+  gpiochip0 [1c20800.pinctrl] (224 lines)
+  gpiochip1 [1f02c00.pinctrl] (32 lines)
+  demonstrator@orangepizero:~$
+
+gpioget
+''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+
+::
+
+  sudo gpioget gpiochip0 10
+  gpioget: error reading GPIO values: Device or resource busy
+  sudo gpioget gpiochip1 17
+  gpioget: error reading GPIO values: Device or resource busy
+
+
+gpioinfo
+''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+
+::
+
+  sudo gpioinfo
+  gpiochip0 - 224 lines:
+        line   0:      unnamed       unused   input  active-high
+        line   1:      unnamed       unused   input  active-high
+        line   2:      unnamed       unused   input  active-high
+        line   3:      unnamed       unused   input  active-high
+        line   4:      unnamed       unused   input  active-high
+        line   5:      unnamed       unused   input  active-high
+        line   6:      unnamed       unused   input  active-high
+        line   7:      unnamed       unused   input  active-high
+        line   8:      unnamed       unused   input  active-high
+        line   9:      unnamed       unused   input  active-high
+        line  10:      unnamed       unused   input  active-high
+        line  11:      unnamed       unused   input  active-high
+        line  12:      unnamed       unused   input  active-high
+        line  13:      unnamed       unused   input  active-high
+        line  14:      unnamed       unused   input  active-high
+        line  15:      unnamed       unused   input  active-high
+        line  16:      unnamed       unused   input  active-high
+        line  17:      unnamed "orangepi:red:status" output active-high [used]
+        line  18:      unnamed       unused   input  active-high
+        line  19:      unnamed       unused   input  active-high
+        line  20:      unnamed   "vcc-wifi"  output  active-high [used]
+        line  21:      unnamed       unused   input  active-high
+        line  22:      unnamed       unused   input  active-high
+        line  23:      unnamed       unused   input  active-high
+        ....
+        line 164:      unnamed       unused   input  active-high
+        line 165:      unnamed       unused   input  active-high
+        line 166:      unnamed         "cd"   input  active-high [used]
+        line 167:      unnamed       unused   input  active-high
+        line 168:      unnamed       unused   input  active-high
+        ....
+        line 200:      unnamed       unused   input  active-high
+        line 201:      unnamed       unused   input  active-high
+        line 202:      unnamed  "interrupt"   input  active-high [used]
+        line 203:      unnamed       unused   input  active-high
+        line 204:      unnamed "usb0_id_det" input active-high [used]
+        line 205:      unnamed       unused   input  active-high
+        line 206:      unnamed       unused   input  active-high
+        line 207:      unnamed       unused   input  active-high
+        line 208:      unnamed       unused   input  active-high
+        line 209:      unnamed       unused   input  active-high
+        line 210:      unnamed       unused   input  active-high
+        line 211:      unnamed       unused   input  active-high
+        line 212:      unnamed       unused   input  active-high
+        line 213:      unnamed       unused   input  active-high
+        line 214:      unnamed       unused   input  active-high
+        line 215:      unnamed       unused   input  active-high
+        line 216:      unnamed       unused   input  active-high
+        line 217:      unnamed       unused   input  active-high
+        line 218:      unnamed       unused   input  active-high
+        line 219:      unnamed       unused   input  active-high
+        line 220:      unnamed       unused   input  active-high
+        line 221:      unnamed       unused   input  active-high
+        line 222:      unnamed       unused   input  active-high
+        line 223:      unnamed       unused   input  active-high
+  gpiochip1 - 32 lines:
+        line   0:      unnamed       unused   input  active-high
+        line   1:      unnamed       unused   input  active-high
+        line   2:      unnamed       unused   input  active-high
+        line   3:      unnamed       unused   input  active-high
+        line   4:      unnamed       unused   input  active-high
+        line   5:      unnamed       unused   input  active-high
+        line   6:      unnamed          "?"  output  active-high [used]
+        line   7:      unnamed      "reset"  output   active-low [used]
+        line   8:      unnamed       unused   input  active-high
+        line   9:      unnamed       unused   input  active-high
+        line  10:      unnamed "orangepi:green:pwr" output active-high [used]
+        line  11:      unnamed       unused   input  active-high
+        line  12:      unnamed       unused   input  active-high
+        line  13:      unnamed       unused   input  active-high
+        line  14:      unnamed       unused   input  active-high
+        line  15:      unnamed       unused   input  active-high
+        line  16:      unnamed       unused   input  active-high
+        line  17:      unnamed       unused   input  active-high
+        line  18:      unnamed       unused   input  active-high
+        line  19:      unnamed       unused   input  active-high
+        line  20:      unnamed       unused   input  active-high
+        line  21:      unnamed       unused   input  active-high
+        line  22:      unnamed       unused   input  active-high
+        line  23:      unnamed       unused   input  active-high
+        line  24:      unnamed       unused   input  active-high
+        line  25:      unnamed       unused   input  active-high
+        line  26:      unnamed       unused   input  active-high
+        line  27:      unnamed       unused   input  active-high
+        line  28:      unnamed       unused   input  active-high
+        line  29:      unnamed       unused   input  active-high
+        line  30:      unnamed       unused   input  active-high
+        line  31:      unnamed       unused   input  active-high
+
+Note: The columns are: offset name consumer, direction, active_state
+
+gpioset
+''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+
+::
+
+  sudo gpioset gpiochip0 10=1
+  gpioset: error reading GPIO values: Device or resource busy
+  sudo gpioset gpiochip1 17=1
+  gpioset: error reading GPIO values: Device or resource busy
+
+Note: There are a couple of optional arguments (for example mode, background, ...)
+
 Other pages
 ------------------------------------------------------------------------------
 * https://forum.armbian.com/topic/5956-trigger-led-on-orange-pi-zero-plus/
