@@ -134,6 +134,44 @@ Example:
   armv7l
   demonstrator@orangepizero:~$
 
+Kernel Modules
+------------------------------------------------------------------------------
+list loaded kernel modules 
+ 
+::
+
+  demonstrator@orangepizero:~$ lsmod
+  Module                  Size  Used by
+  aes_arm_bs             20480  0
+  crypto_simd            16384  1 aes_arm_bs
+  cryptd                 20480  1 crypto_simd
+  ccm                    20480  6
+  lz4                    16384  20
+  lz4_compress           53248  1 lz4
+  sun8i_codec_analog     24576  0
+  xradio_wlan            94208  1
+  snd_soc_core          118784  1 sun8i_codec_analog
+  zram                   24576  5
+  snd_pcm_dmaengine      16384  1 snd_soc_core
+  snd_pcm                65536  2 snd_pcm_dmaengine,snd_soc_core
+  mac80211              446464  1 xradio_wlan
+  snd_timer              24576  1 snd_pcm
+  snd                    45056  3 snd_timer,snd_soc_core,snd_pcm
+  cfg80211              376832  2 mac80211,xradio_wlan
+  soundcore              16384  1 snd
+  rfkill                 20480  3 cfg80211
+  sun4i_gpadc_iio        16384  0
+  uio_pdrv_genirq        16384  0
+  uio                    16384  1 uio_pdrv_genirq
+  sch_fq_codel           20480  6
+  usb_f_acm              16384  1
+  u_serial               20480  3 usb_f_acm
+  g_serial               16384  0
+  libcomposite           40960  2 g_serial,usb_f_acm
+  ip_tables              20480  0
+  x_tables               20480  1 ip_tables
+  pwrseq_simple          16384  1
+
 Network Default Gateway
 ------------------------------------------------------------------------------
 If the default gateway does not point to eth0 (or what is used for internet) 
