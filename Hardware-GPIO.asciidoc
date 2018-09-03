@@ -377,8 +377,6 @@ Result:
 * if --usec=5000 then sometimes the duration is not constant 
   for example the first low is longer. 
 
-.. image:: gpio_timing.jpg
-
 Other pages
 ------------------------------------------------------------------------------
 * https://forum.armbian.com/topic/5956-trigger-led-on-orange-pi-zero-plus/
