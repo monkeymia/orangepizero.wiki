@@ -352,6 +352,33 @@ Source https://github.com/armbian/sunxi-DT-overlays/tree/master/sun7i-a20
 
 If nothing defined, then pin is disabled or GPIO.
 
+Real Life 
+------------------------------------------------------------------------------
+Note: Linux is no real-time system. Without any optimization no accurate 
+timing is possible. 
+
+Test script: 
+
+::
+
+  sudo gpioset --mode=time --sec=0 --usec=0  gpiochip0 12=0
+  sudo gpioset --mode=time --sec=0 --usec=0  gpiochip0 12=1
+  sudo gpioset --mode=time --sec=0 --usec=0  gpiochip0 12=0
+  sudo gpioset --mode=time --sec=0 --usec=0  gpiochip0 12=1
+  sudo gpioset --mode=time --sec=0 --usec=0  gpiochip0 12=0
+  sudo gpioset --mode=time --sec=0 --usec=0  gpiochip0 12=1
+  sudo gpioset --mode=time --sec=0 --usec=0  gpiochip0 12=0
+  sudo gpioset --mode=time --sec=0 --usec=0  gpiochip0 12=1
+
+Result: 
+
+* pin toggled between 100mV and 3.4 V every 35.8 msec 
+* if --usec=12000 then the duration is approx 50 usec (38 + 12)
+* if --usec=5000 then sometimes the duration is not constant 
+  for example the first low is longer. 
+
+.. image:: gpio_timing.jpg
+
 Other pages
 ------------------------------------------------------------------------------
 * https://forum.armbian.com/topic/5956-trigger-led-on-orange-pi-zero-plus/
