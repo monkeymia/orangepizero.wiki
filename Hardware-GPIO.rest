@@ -202,11 +202,26 @@ In short available LEDs:
   lrwxrwxrwx 1 root root 0 Jan  1  1970 orangepi:red:status -> ../../devices/platform/leds/leds/orangepi:red:status
   demonstrator@orangepizero:~$
 
+Introspect triggers :
+
 ::
 
   more /sys/class/leds/orangepi\:red\:status/trigger
   more /sys/class/leds/orangepi\:green\:pwr/trigger
 
+::
+
+  [none] rc-feedback 
+  kbd-scrolllock kbd-numlock kbd-capslock kbd-kanalock 
+  kbd-shiftlock kbd-altgrlock kbd-ctrllock kbd-altlock 
+  kbd-shiftllock kbd-shiftrlock kbd-ctrlllock kbd-ctrlrlock 
+  usbport mmc0 disk-activity ide-disk mtd nand-disk 
+  heartbeat cpu cpu0 cpu1 cpu2 cpu3 
+  default-on panic mmc1 rfkill-any rfkill0 
+  phy0rx phy0tx phy0assoc phy0radio 0.1:01:100Mbps 0.1:01:10Mbps
+
+Implementation (source code): 
+https://elixir.bootlin.com/linux/v4.14.65/source/drivers/leds/trigger/
 
 Other pages
 ------------------------------------------------------------------------------
