@@ -28,6 +28,38 @@ The CPU is a H2 Quad-core Cortex-A7 H.265/HEVC 1080P.
 
 The H2+ SoC is featureless H3 (no Gbit Ethernet MAC and no 4K HDMI output). 
 
+GPIO
+''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+see `Hardware-GPIO`_
+
+
+
+SPI-NOR Flash
+''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+The SPI-NOR flash is located on the bottom side (see homepage). 
+According to http://linux-sunxi.org/Orange_Pi_Zero the size of the flash is 
+16 Mbit (2 MByte)
+
+It seems per default the spi-nor is not enabled in the Armbian. 
+
+The content of the flash can be written with the "sunxi-fel" tool.
+
+LED
+''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+According to the schematic: 
+
+======= ========== === ========= ========= ===========================
+CPU-PIN  Define    CFG Function  CPU Ball# GPIO-Port
+======= ========== === ========= ========= ===========================
+PA17    STATUS-LED 1   LED (red) C14       (1 -0) * 32 + 17 =  17
+PL10    PWR-LED    1   (green)   V2        (12 - 1) * 32 + 10 = 362
+======= ========== === ========= ========= ===========================
+
+Component: LED0805
+
+Software Support : like GPIO - more details - see:
+https://forum.armbian.com/topic/5956-trigger-led-on-orange-pi-zero-plus/
+
 Power Supply
 ''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
 The schematic indicates the power supply must provide 5VDC, 2A. 
@@ -69,33 +101,6 @@ From hardware point of view exits following options :
 
   http://linux-sunxi.org/Xunlong_Orange_Pi_Zero
 
-
-SPI-NOR Flash
-''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-The SPI-NOR flash is located on the bottom side (see homepage). 
-According to http://linux-sunxi.org/Orange_Pi_Zero the size of the flash is 
-16 Mbit (2 MByte)
-
-It seems per default the spi-nor is not enabled in the Armbian. 
-
-The content of the flash can be written with the "sunxi-fel" tool.
-
-LED
-''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-According to the schematic: 
-
-======= ========== === ========= ========= ===========================
-CPU-PIN  Define    CFG Function  CPU Ball# GPIO-Port
-======= ========== === ========= ========= ===========================
-PA17    STATUS-LED 1   LED (red) C14       (1 -0) * 32 + 17 =  17
-PL10    PWR-LED    1   (green)   V2        (12 - 1) * 32 + 10 = 362
-======= ========== === ========= ========= ===========================
-
-Component: LED0805
-
-Software Support : like GPIO - more details - see:
-https://forum.armbian.com/topic/5956-trigger-led-on-orange-pi-zero-plus/
-
 Operating System
 ------------------------------------------------------------------------------
 
@@ -111,6 +116,8 @@ More information :
 *  `Linux-System-Information`_
 *  `Armbian-System-Information`_
 
+
+.. _Armbian-System-Information : Armbian-System-Information
 .. _Initial-Setup-of-hardware-with-Armbian: Initial-Setup-of-hardware-with-Armbian
 .. _Linux-System-Information : Linux-System-Information
-.. _Armbian-System-Information : Armbian-System-Information
+.. _Hardware-GPIO : Hardware-GPIO
