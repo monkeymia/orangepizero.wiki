@@ -61,8 +61,20 @@ Example :
   20:10:20:  240MHz  0.06   1%   0%   0%   0%   0%   0% 45.4°C  0/8^C
   demonstrator@orangepizero:~$ 
 
+Armbian Environment
+-----------------------------------------------------------------------------
 
+::
 
-
+ cat /boot/armbianEnv.txte
+ verbosity=1
+ logo=disabled
+ console=both
+ disp_mode=1920x1080p60
+ overlay_prefix=sun8i-h3
+ overlays=usbhost2 usbhost3
+ rootdev=UUID=64a7c5d3-32a7-4eaf-9e69-a0dd046580ae
+ rootfstype=ext4
+ usbstoragequirks=0x2537:0x1066:u,0x2537:0x1068:u
 
 
