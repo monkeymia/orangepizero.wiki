@@ -184,16 +184,3 @@ Other pages
 * https://forum.armbian.com/topic/5956-trigger-led-on-orange-pi-zero-plus/
 * https://forum.armbian.com/topic/5662-pygpio-a-more-general-python-gpio-library/
 * https://forum.armbian.com/topic/5655-armbianio-api-proposal/
-
-
-LED
-''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-According to the schematic: 
-
-======= ========== === ========= ========= ===========================
-CPU-PIN  Define    CFG Function  CPU Ball# GPIO-Port
-======= ========== === ========= ========= ===========================
-PA17    STATUS-LED 1   LED (red) C14       (1 -0) * 32 + 17 =  17
-PL10    PWR-LED    1   (green)   V2        (12 - 1) * 32 + 10 = 362
-======= ========== === ========= ========= ===========================
-
