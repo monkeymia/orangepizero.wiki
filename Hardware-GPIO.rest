@@ -207,6 +207,8 @@ PA17    STATUS-LED 1   LED (red) C14       (1 -0) * 32 + 17 =  17
 PL10    PWR-LED    1   (green)   V2        (12 - 1) * 32 + 10 = 362
 ======= ========== === ========= ========= ===========================
 
+Note: Depending on hardware-version the pin might be different. See armbian forum.
+
 In the past handled like Output GPIO (sysfs Interface). 
 
 Now LED are handled within Kernel and the LED controlled via triggers
