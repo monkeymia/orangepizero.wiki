@@ -189,9 +189,6 @@ gpioset
 
 Note: There are a couple of optional arguments (for example mode, background, ...)
 
-LEDs
-------------------------------------------------------------------------------
-
 Light Emitting Diode (LED)
 ------------------------------------------------------------------------------
 
@@ -264,6 +261,90 @@ Change trigger with:
   demonstrator@orangepizero:/sys/class/leds$ cd ../orangepi\:green\:pwr/
   demonstrator@orangepizero:/sys/class/leds/orangepi:green:pwr$ cat brightness
   255
+
+Expansion Port CON3
+------------------------------------------------------------------------------
+
+A 26-pin GPIO interface on the Orange Pi Zero is the same as Model A
+and Model B of Raspberry Pi. The picture below is GPIO pin define of
+Orange Pi Zero.
+
+Official Layout 
+
+======== ========== ===== ====== ======== ========= ===== =========
+Pin      Function   Ball  IO     Pin      Function  Ball  IO
+======== ========== ===== ====== ======== ========= ===== =========
+CON3-P01 VCC-3V3                 CON3-P02 VCC-5V         
+CON3-P03 TWI0-SDA   PA12  GPIO12 CON3-P04 VCC-5V
+CON3-P05 TWI0-SCK   PA11  GPIO11 CON3-P06 GND
+CON3-P07 PWM1       PA6   GPIO6  CON3-P08 UART2_TX  PA0   GPIO198
+CON3-P09 GND                     CON3-P10 UART2_RX  PA1   GPIO199
+CON3-P11 S-TWI-SCK  PL0   GPIO1  CON3-P12 PD11      PD11  GPIO7
+CON3-P13 S-TWI-SDA  PL1   GPIO0  CON3-P14 GND
+CON3-P15 UART2_CTS  PA3   GPIO3  CON3-P16 TWI1-SDA  PA19  GPIO19
+CON3-P17 VCC3V3-EXT              CON3-P18 TWI1-SCK  PA18  GPIO18
+CON3-P19 SPI1_MOSI  PA15  GPIO15 CON3-P20 GND
+CON3-P21 SPI1_MISO  PA16  GPIO16 CON3-P22 UART2_RTS PA2   GPIO2
+CON3-P23 SPI1_CLK   PA14  GPIO14 CON3-P24 SPI1_CS   PA13  GPIO13
+CON3-P25 GND                     CON3-P26 PD14      PD14  GPIO10
+======== ========== ===== ====== ======== ========= ===== =========
+
+Expansion Port CON3
+------------------------------------------------------------------------------
+A 13-pin GPIO interface on the Orange Pi Zero 
+
+Official Layout 
+
+======== ========= ===== =============================================
+Pin      Function  Ball  Comment
+======== ========= ===== =============================================
+CON5-P01 5V
+CON5-P03 GND
+CON5-P05 USB-DM2   A8    A I/O 
+CON5-P07 USB-DP2   A7    A I/O 
+CON5-P09 USB-DM3   B9    A I/O 
+CON5-P11 USB-DP3   B8    A I/O 
+CON5-P13 LINEOUTR  Y4    A O Line-OUT Right Channel Output
+CON5-P15 LINEOUTL  AA3   A O Line-OUT Left Channel Output
+CON5-P17 TV-OUT    F10   A 
+CON5-P19 MIC-BIAS  W3    A O Bias voltage output for main microphone
+CON5-P21 MIC1P     W2    A I First microphone positive input
+CON5-P23 MIC1N     Y1    A I First microphone negative input 
+CON5-P25 IR-RX     U2    PL11  S_CIR_RX/S_PL_EINT12
+======== ========= ===== =============================================
+
+Pin Characteristics
+------------------------------------------------------------------------------
+According to H3 Datasheet all relevant PA and PD Pins: 
+
+* Default Function = GPIO
+* Default Type = I/O (Input/Output)
+* Reset State = Z (high-impedance)
+* Default Pull Up/Down = NO_PULL (floating; no presence of internal resistor)
+* Buffer Strength (mA) = 20 
+
+PL0; PL1 pins :
+
+* Default Function = GPIO
+* Default Type = I/O (Input/Output)
+* Reset State = Z (high-impedance)
+* Default Pull Up/Down = Pull Up
+* Buffer Strength (mA) = 20 
+
+GPIO Multiplexing Function
+------------------------------------------------------------------------------
+From mainline Linux kernel perspective all unused in-circuit type interfaces 
+should be disabled by default and all pins muxed with those interfaces 
+should be available as standard GPIOs. More infos see 
+https://docs.armbian.com/Hardware_Allwinner_overlays/
+
+and the referenced : 
+
+/boot/dtb/overlay/README.sun7i-a20-overlays
+
+Source https://github.com/armbian/sunxi-DT-overlays/tree/master/sun7i-a20
+
+If nothing defined, then pin is disabled or GPIO.
 
 Other pages
 ------------------------------------------------------------------------------
