@@ -176,6 +176,10 @@ provides following infos:
   wifi_pwrseq: wifi_pwrseq         <&r_pio 0 7 GPIO_ACTIVE_LOW>
   pwr_led                          <&r_pio 0 10 GPIO_ACTIVE_HIGH>
 
+with gpio definitions in 
+
+* https://elixir.bootlin.com/linux/v4.14.65/source/drivers/pinctrl/sunxi/pinctrl-sun8i-h3.c
+* https://elixir.bootlin.com/linux/v4.14.65/source/drivers/pinctrl/sunxi/pinctrl-sun8i-h3-r.c
 
 gpioset
 ''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
