@@ -375,7 +375,10 @@ Result:
 * pin toggled between 100mV and 3.4 V every 35.8 msec 
 * if --usec=12000 then the duration is approx 50 usec (38 + 12)
 * if --usec=5000 then sometimes the duration is not constant 
-  for example the first low is longer. 
+  for example the first low is longer. On the osciloscope it looks 
+  like:
+
+  .. image:: https://github.com/monkeymia/orangepizero/wiki/gpio5000.jpg
 
 Other pages
 ------------------------------------------------------------------------------
