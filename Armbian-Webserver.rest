@@ -189,16 +189,18 @@ This creates /etc/lighttpd/conf-enabled/10-fastcgi.conf
    ::
 
       sudo apt install python3-pip 
-      pip3 install flup-py3
+      sudo pip3 install flup-py3 -t /usr/local/lib/python3.6/dist-packages/
 
-      sudo nano /etc/lighttpd/conf-enabled/10-fastcgi.conf
+   Note: If target is not specified, then pip installs into $HOME
   
 3) put example from https://docs.python.org/3.1/howto/webservers.html
 
    ::
 
-     sudo touch /var/www/cgi-bin/welcome.fcgi
-     sudo nano  /var/www/cgi-bin/welcome.fcgi
+
+     sudo mkdir -p /var/www/fcgi-bin/
+     sudo touch /var/www/fcgi-bin/welcome.fcgi
+     sudo nano  /var/www/fcgi-bin/welcome.fcgi
 
 
    :: 
@@ -206,7 +208,7 @@ This creates /etc/lighttpd/conf-enabled/10-fastcgi.conf
        #!/usr/bin/env python
        # -*- coding: UTF-8 -*-
        import sys, os
-       from cgi import escape
+       from html import escape
        from flup.server.fcgi import WSGIServer
        def app(environ, start_response):
            start_response('200 OK', [('Content-Type', 'text/html')])
@@ -218,4 +220,5 @@ This creates /etc/lighttpd/conf-enabled/10-fastcgi.conf
            yield '</table>'
        #end def
        WSGIServer(app).run()  
+
 
