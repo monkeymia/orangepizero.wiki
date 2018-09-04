@@ -148,7 +148,7 @@ This creates /etc/lighttpd/conf-enabled/10-cgi.conf
      http://192.168.2.240/cgi-bin/welcome.py
 
 Troubleshooting
-------------------------------------------------------------------------------
+''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
 
 * Check file permission (executable)
 * check linux line endings 
@@ -156,3 +156,66 @@ Troubleshooting
 * check the empty line after Content-type
 * call script on target 
 * double-check spaces and correct syntax in configuration
+
+Enable Fast Common Gateway Interface (FastCGI) 
+------------------------------------------------------------------------------
+The FastCGI Interface is defined by http://www.fastcgi.com/ and is a 
+platform-independent and server-independent interface between a 
+web-application and a webserver.
+
+The web-server keeps the sub-process running. This removes time to 
+fork/stop/restart. 
+
+Steps :
+
+1) Enable fast cgi module within web-server :
+
+   ::
+
+     demonstrator@orangepizero:/etc/lighttpd$ sudo lighty-enable-mod fastcgi
+     Enabling fastcgi: ok
+     Run "service lighttpd force-reload" to enable changes
+     demonstrator@orangepizero:/etc/lighttpd$ service lighttpd force-reload
+     ==== AUTHENTICATING FOR org.freedesktop.systemd1.manage-units ===
+     Authentication is required to restart 'lighttpd.service'.
+     Authenticating as: ,,, (demonstrator)
+     Password:
+     ==== AUTHENTICATION COMPLETE ===
+
+This creates /etc/lighttpd/conf-enabled/10-fastcgi.conf
+
+2) Install python fast cgi server (flup) 
+
+   ::
+
+      sudo apt install python3-pip 
+      pip3 install flup-py3
+
+      sudo nano /etc/lighttpd/conf-enabled/10-fastcgi.conf
+  
+3) put example from https://docs.python.org/3.1/howto/webservers.html
+
+   ::
+
+     sudo touch /var/www/cgi-bin/welcome.fcgi
+     sudo nano  /var/www/cgi-bin/welcome.fcgi
+
+
+   :: 
+
+       #!/usr/bin/env python
+       # -*- coding: UTF-8 -*-
+       import sys, os
+       from cgi import escape
+       from flup.server.fcgi import WSGIServer
+       def app(environ, start_response):
+           start_response('200 OK', [('Content-Type', 'text/html')])
+           yield '<h1>FastCGI Environment</h1>'
+           yield '<table>'
+           for k, v in sorted(environ.items()):
+                yield '<tr><th>{0}</th><td>{1}</td></tr>'.format(
+                    escape(k), escape(v))
+           yield '</table>'
+       #end def
+       WSGIServer(app).run()  
+
