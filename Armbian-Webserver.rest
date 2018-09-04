@@ -140,6 +140,13 @@ This creates /etc/lighttpd/conf-enabled/10-cgi.conf
   
      sudo service lighttpd force-reload
 
+8) open web-browser and surf
+
+   ::
+
+     http://192.168.2.240/cgi-bin/welcome.cgi
+     http://192.168.2.240/cgi-bin/welcome.py
+
 Troubleshooting
 ------------------------------------------------------------------------------
 
