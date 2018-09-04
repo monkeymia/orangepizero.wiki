@@ -1,0 +1,37 @@
+Webserver
+==============================================================================
+
+Installation
+------------------------------------------------------------------------------
+A web-server can be installed with:
+
+::
+
+   sudo apt install lighttpd
+
+This package installs: 
+
+* application (daemon): /usr/sbin/lighttpd 
+* software to control (start/stop/...) the daemon /usr/sbin/lighttpd-angel
+* configuration 
+  * /etc/lighttpd/lighttpd.conf
+  * /etc/lighttpd/conf-available/
+  * /etc/lighttpd/conf-enabled/
+* new user "www-data"
+* new group "www-data"
+* placeholder page : 
+
+  * You should replace this page with your own web pages as soon as possible.
+  * Unless you changed its configuration, your new server is configured as follows:
+  * Configuration files can be found in /etc/lighttpd. Please read /etc/lighttpd/conf-available/README file.
+  * The DocumentRoot, which is the directory under which all your HTML files should exist, is set to /var/www/html.
+  * CGI scripts are looked for in /usr/www/cgi-bin, which is where Ubuntu packages will place their scripts. You can enable cgi module by using command "lighty-enable-mod cgi".
+  * Log files are placed in /var/log/lighttpd, and will be rotated weekly. The frequency of rotation can be easily changed 
+    by editing /etc/logrotate.d/lighttpd.
+  * The default directory index is index.html, meaning that requests for a directory /foo/bar/ will give the contents of the file /var/www/foo/bar/index.html if it exists (assuming that /var/www is your DocumentRoot). You can enable user directories by using command "lighty-enable-mod userdir"
+
+After installation the webserver is already running.
+
+
+
+
