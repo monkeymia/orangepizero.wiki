@@ -71,6 +71,9 @@ This creates /etc/lighttpd/conf-enabled/10-cgi.conf
         cgi.assign = ( "" => "" )
      }
 
+     => 
+
+     alias.url += ( "/cgi-bin" => "/var/www/cgi-bin" )
      $HTTP["url"] =~ "^/cgi-bin/" {
       cgi.assign = ( ".py"  => "/usr/bin/python3", 
                      ".cgi" => "/bin/sh", 
@@ -108,7 +111,8 @@ This creates /etc/lighttpd/conf-enabled/10-cgi.conf
    ::
 
     sudo chmod +x welcome.cgi
-
+    sudo chown -R www-data
+    sudo chgrp -R www-data
 
 6) restart webserver 
 
