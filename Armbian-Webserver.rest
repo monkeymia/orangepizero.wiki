@@ -205,20 +205,47 @@ This creates /etc/lighttpd/conf-enabled/10-fastcgi.conf
 
    :: 
 
-       #!/usr/bin/env python
+       
+       #!/usr/bin/env python3
        # -*- coding: UTF-8 -*-
-       import sys, os
-       from html import escape
-       from flup.server.fcgi import WSGIServer
-       def app(environ, start_response):
-           start_response('200 OK', [('Content-Type', 'text/html')])
+       import html
+       import flup.server.fcgi
+       import os
+       import sys
+       def app (environ, start_response) :
+           start_response ('200 OK', [('Content-Type', 'text/html')])
            yield '<h1>FastCGI Environment</h1>'
            yield '<table>'
            for k, v in sorted(environ.items()):
                 yield '<tr><th>{0}</th><td>{1}</td></tr>'.format(
-                    escape(k), escape(v))
+                    html.escape(str (k)), html.escape(str (v)))
            yield '</table>'
        #end def
-       WSGIServer(app).run()  
+       flup.server.fcgi.WSGIServer(app).run()
 
+4) edit /etc/lighttpd/conf-enabled/10-fastcgi.conf
+
+   :: 
+
+        server.modules += ( "mod_fastcgi" )
+        fastcgi.server = ( ".fcgi" =>
+            (
+                "python-fcgi" =>
+                (
+                    "socket" => "/tmp/fastcgi.python.socket",
+                    "bin-path" => "/usr/bin/python3 /var/www/fcgi-bin/welcome.fcgi",
+                    "check-local" => "disable",
+                    "max-procs" => 1,
+                    "bin-copy-environment" => (
+                        "PATH", "SHELL", "USER", "PYTHONPATH"
+                    ),
+                )
+            )
+        )
+
+4) test in web-browser
+
+   ::
+
+       http://192.168.2.240/foo.fcgi
 
