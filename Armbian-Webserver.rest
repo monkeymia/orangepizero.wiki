@@ -12,7 +12,7 @@ A web-server can be installed with:
 This package installs: 
 
 * application (daemon): /usr/sbin/lighttpd 
-* software to control (start/stop/...) the daemon /usr/sbin/lighttpd-angel
+* software to control (graceful stop/restart/...) the daemon /usr/sbin/lighttpd-angel
 * configuration 
   * /etc/lighttpd/lighttpd.conf
   * /etc/lighttpd/conf-available/
@@ -32,6 +32,116 @@ This package installs:
 
 After installation the webserver is already running.
 
+Enable Common Gateway Interface (CGI) 
+------------------------------------------------------------------------------
+The web-server calls a sub-process to process the request. The sub-process 
+does the dynamic creation of the content to be returned. 
+
+Steps :
+
+1) Enable cgi module within web-server :
+
+::
+
+  demonstrator@orangepizero:~$ sudo lighty-enable-mod cgi
+  [sudo] password for demonstrator:
+  Enabling cgi: ok
+  Run "service lighttpd force-reload" to enable changes
+  demonstrator@orangepizero:~$ sudo service lighttpd force-reload
+  demonstrator@orangepizero:~$
+
+This creates /etc/lighttpd/conf-enabled/10-cgi.conf
+
+2) Configure files with extension ".py" and ".cgi" non-static files :
+
+   ::
+
+     sudo nano /etc/lighttpd/lighttpd.conf
+
+     static-file.exclude-extensions = ( ".php", ".pl", ".fcgi" )
+     static-file.exclude-extensions = ( ".php", ".pl", ".fcgi", ".cgi", ".py" )
+
+3) map file extension and application 
+
+   ::
+
+     sudo nano /etc/lighttpd/lighttpd.conf
+
+     $HTTP["url"] =~ "^/cgi-bin/" {
+        cgi.assign = ( "" => "" )
+     }
+
+     $HTTP["url"] =~ "^/cgi-bin/" {
+      cgi.assign = ( ".py"  => "/usr/bin/python3", 
+                     ".cgi" => "/bin/sh", 
+      )
+     }
 
 
+4) write a  cgi script in 
 
+   ::
+
+    sudo touch /var/www/cgi-bin/welcome.cgi
+    sudo nano  /var/www/cgi-bin/welcome.cgi
+
+
+   ::
+
+    echo "Content-type: text/html"
+    echo ""
+    echo '<HTML>'
+    echo '<BODY>'
+    echo '<H1>This is my first CGI script</H1>'
+    echo 'Hello, world!'
+    echo '<h2>Environment Variables:</h2>'
+    echo '<pre>'
+    /usr/bin/env
+    echo '</pre>'
+    echo '</BODY>'
+    echo '</HTML>'
+    exit 0
+
+
+5) Add correct file permission; scripts must be executable:
+
+   ::
+
+    sudo chmod +x welcome.cgi
+
+
+6) restart webserver 
+
+   ::
+
+    sudo service lighttpd force-reload
+    
+
+7) write a  python based cgi script and test it :
+
+   ::
+
+     sudo touch /var/www/cgi-bin/welcome.py
+     sudo nano  /var/www/cgi-bin/welcome.py
+    
+   ::
+ 
+     print "Content-Type: text/html"
+     print ""
+     print "<body>"
+     print "TEST"
+     print "</body>"
+    
+   ::
+  
+     sudo service lighttpd force-reload
+
+Troubleshooting
+------------------------------------------------------------------------------
+
+* Check file permission (executable)
+* check linux line endings 
+* check shebang line
+* check the empty line after Content-type
+* call script on target 
+* double-check spaces and correct syntax in configuration
