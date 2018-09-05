@@ -145,7 +145,49 @@ This creates /etc/lighttpd/conf-enabled/10-cgi.conf
    ::
 
      http://192.168.2.240/cgi-bin/welcome.cgi
+
+   returns something like 
+
+   :: 
+
+            
+        Environment Variables:
+        GATEWAY_INTERFACE=CGI/1.1
+        REMOTE_ADDR=192.168.2.42
+        QUERY_STRING=
+        DOCUMENT_ROOT=/var/www/cgi-bin
+        REMOTE_PORT=53415
+        HTTP_USER_AGENT=Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/67.0.3396.62 Safari/537.36
+        HTTP_UPGRADE_INSECURE_REQUESTS=1
+        HTTP_ACCEPT=text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8
+        CONTENT_LENGTH=0
+        SCRIPT_FILENAME=/var/www/cgi-bin/welcome.cgi
+        HTTP_HOST=192.168.2.240
+        REQUEST_URI=/cgi-bin/welcome.cgi
+        SERVER_SOFTWARE=lighttpd/1.4.45
+        HTTP_CONNECTION=keep-alive
+        HTTP_ACCEPT_LANGUAGE=en-US,en;q=0.9
+        SERVER_PROTOCOL=HTTP/1.1
+        HTTP_ACCEPT_ENCODING=gzip, deflate
+        REDIRECT_STATUS=200
+        REQUEST_METHOD=GET
+        SERVER_ADDR=192.168.2.240
+        PWD=/var/www/cgi-bin
+        SERVER_PORT=80
+        SCRIPT_NAME=/cgi-bin/welcome.cgi
+        SERVER_NAME=192.168.2.240            
+9) open web-browser and surf
+
+   ::
+
      http://192.168.2.240/cgi-bin/welcome.py
+
+   returns something like 
+
+   :: 
+
+       TEST            
+
 
 Troubleshooting
 ''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
@@ -248,6 +290,43 @@ This creates /etc/lighttpd/conf-enabled/10-fastcgi.conf
    ::
 
        http://192.168.2.240/foo.fcgi
+
+   returns something like 
+
+   :: 
+
+            CONTENT_LENGTH	0
+            DOCUMENT_ROOT	/var/www/html
+            GATEWAY_INTERFACE	CGI/1.1
+            HTTP_ACCEPT	text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8
+            HTTP_ACCEPT_ENCODING	gzip, deflate
+            HTTP_ACCEPT_LANGUAGE	en-US,en;q=0.9
+            HTTP_CONNECTION	keep-alive
+            HTTP_HOST	192.168.2.240
+            HTTP_UPGRADE_INSECURE_REQUESTS	1
+            HTTP_USER_AGENT	Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/67.0.3396.62 Safari/537.36
+            PATH_INFO	
+            QUERY_STRING	
+            REDIRECT_STATUS	200
+            REMOTE_ADDR	192.168.2.42
+            REMOTE_PORT	58236
+            REQUEST_METHOD	GET
+            REQUEST_URI	/foo.fcgi
+            SCRIPT_FILENAME	/var/www/html/foo.fcgi
+            SCRIPT_NAME	/foo.fcgi
+            SERVER_ADDR	192.168.2.240
+            SERVER_NAME	192.168.2.240
+            SERVER_PORT	80
+            SERVER_PROTOCOL	HTTP/1.1
+            SERVER_SOFTWARE	lighttpd/1.4.45
+            wsgi.errors	<flup.server.fcgi_base.OutputStream object at 0xb6ab43d0>
+            wsgi.input	<flup.server.fcgi_base.InputStream object at 0xb6ab4390>
+            wsgi.multiprocess	False
+            wsgi.multithread	True
+            wsgi.run_once	False
+            wsgi.url_scheme	http
+            wsgi.version	(1, 0)
+
 
 
 
