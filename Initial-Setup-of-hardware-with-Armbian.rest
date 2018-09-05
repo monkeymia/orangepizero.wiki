@@ -171,6 +171,11 @@ It seems the system date is wrong. The root can change it with command
 ::
   date +%Y%m%d -s "20180831"
 
+or
+ 
+::
+  sudo date -s "5 SEP 2018 12:24:00"
+
 Example output : 
 ::
 
