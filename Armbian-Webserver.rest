@@ -249,3 +249,9 @@ This creates /etc/lighttpd/conf-enabled/10-fastcgi.conf
 
        http://192.168.2.240/foo.fcgi
 
+
+
+Development
+''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+* Documentation of flup : https://www.python.org/dev/peps/pep-3333/
+
