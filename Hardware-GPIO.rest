@@ -18,6 +18,10 @@ This library encapsulates the ioctl calls and data structures behind
 a straightforward API.
 https://git.kernel.org/pub/scm/libs/libgpiod/libgpiod.git/tree/README
 
+* The first thing a driver must do with a GPIO is setting its direction. 
+
+  https://www.kernel.org/doc/Documentation/gpio/consumer.txt
+
 Installation
 ------------------------------------------------------------------------------
 Install software support:
@@ -388,3 +392,23 @@ Other pages
 
 * https://github.com/sgjava/userspaceio
 * https://github.com/vsergeev/c-periphery
+
+
+
+Foreign Function Interface for Python calling C code (CFFI) 
+==============================================================================
+
+Installation
+------------------------------------------------------------------------------
+
+::
+
+    sudo apt-get install libffi
+    sudo apt-get install libffi-dev
+    sudo apt-get install python3-dev
+    sudo pip3 install setuptools
+    sudo pip3 install cffi
+    Installing collected packages: cffi
+      Running setup.py install for cffi ... done
+    Successfully installed cffi-1.11.5
+
