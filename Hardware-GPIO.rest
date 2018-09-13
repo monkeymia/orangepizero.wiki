@@ -385,3 +385,6 @@ Other pages
 * https://forum.armbian.com/topic/5956-trigger-led-on-orange-pi-zero-plus/
 * https://forum.armbian.com/topic/5662-pygpio-a-more-general-python-gpio-library/
 * https://forum.armbian.com/topic/5655-armbianio-api-proposal/
+
+* https://github.com/sgjava/userspaceio
+* https://github.com/vsergeev/c-periphery
