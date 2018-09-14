@@ -29,7 +29,7 @@ Datasheet: 8 Channel Optocouplers Relay Module
 * max input current : approx 4mA
 * Top 
 
-.. image:: https://github.com/monkeymia/orangepizero/wiki/relais_top.jpg.jpg
+.. image:: https://github.com/monkeymia/orangepizero/wiki/relais_top.jpg
 
 Description of the pins 
 '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
