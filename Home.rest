@@ -89,6 +89,11 @@ From hardware point of view exits following options :
 
   http://linux-sunxi.org/Xunlong_Orange_Pi_Zero
 
+Relay
+''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+see `Hardware-Relay`_
+
+
 Operating System
 ------------------------------------------------------------------------------
 
