@@ -408,8 +408,8 @@ test code (python bindings) :
 
 Result: 
   
-  * no minimum delay (besides OS msec precision)
-  * very responsive :
+* no minimum delay (besides OS msec precision)
+* very responsive :
 
 .. image:: https://github.com/monkeymia/orangepizero/wiki/gpiod1msec.jpg
 
