@@ -22,6 +22,12 @@ https://git.kernel.org/pub/scm/libs/libgpiod/libgpiod.git/tree/README
 
   https://www.kernel.org/doc/Documentation/gpio/consumer.txt
 
+* GPIO capabilities may include:
+  * GPIO pins can be configured to be input or output
+  * Output values are writable/readable
+  * Input values are readable (typically high or low)
+  * Input values can often be used as IRQs
+
 Installation
 ------------------------------------------------------------------------------
 Install software support:
@@ -358,6 +364,9 @@ If nothing defined, then pin is disabled or GPIO.
 
 Real Life 
 ------------------------------------------------------------------------------
+Bash
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
 Note: Linux is no real-time system. Without any optimization no accurate 
 timing is possible. 
 
@@ -383,6 +392,25 @@ Result:
   like:
 
   .. image:: https://github.com/monkeymia/orangepizero/wiki/gpio5000.jpg
+
+libgpiod
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+test code (python bindings) :
+
+:: 
+        info = g.get_output_value (chip_number, line_number)
+        for i in range (5) : 
+            info = g.set_output_value (chip_number, line_number, 1)
+            info = g.set_output_value (chip_number, line_number, 0)
+            time.sleep (0.001)
+
+Result: 
+  
+  * no minimum delay (besides OS msec precision)
+  * very responsive :
+
+.. image:: https://github.com/monkeymia/orangepizero/wiki/gpiod1msec.jpg
 
 Other pages
 ------------------------------------------------------------------------------
