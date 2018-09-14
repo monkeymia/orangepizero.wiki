@@ -365,7 +365,7 @@ If nothing defined, then pin is disabled or GPIO.
 Real Life 
 ------------------------------------------------------------------------------
 Bash
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
 
 Note: Linux is no real-time system. Without any optimization no accurate 
 timing is possible. 
@@ -394,7 +394,7 @@ Result:
   .. image:: https://github.com/monkeymia/orangepizero/wiki/gpio5000.jpg
 
 libgpiod
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
 
 test code (python bindings) :
 
