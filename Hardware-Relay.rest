@@ -9,6 +9,7 @@ SRD-05VDC-SL-C-Datasheet.pdf
 
 ON/OFF Switching
 ''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+
 * Mechanically : 300 operation/min =  every 200msec
 * Electrically :  30 operation/min =  every 2sec
 * Operation Time (Change state) = 10msec Max.
@@ -33,7 +34,8 @@ Datasheet: 8 Channel Optocouplers Relay Module
 
 Description of the pins 
 '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-From left to right
+From left to right:
+
 * GND: Connected to negative supply voltage
 * IN1: Signal(LOW Level) triggering terminal 1 of relay module
 * IN2: Signal(LOW Level) triggering terminal 2 of relay module
