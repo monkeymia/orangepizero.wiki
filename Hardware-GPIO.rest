@@ -22,6 +22,10 @@ https://git.kernel.org/pub/scm/libs/libgpiod/libgpiod.git/tree/README
 
   https://www.kernel.org/doc/Documentation/gpio/consumer.txt
 
+* Description of GPIOs with open drain/source support:
+
+  https://www.kernel.org/doc/Documentation/gpio/driver.txt
+
 * GPIO capabilities may include:
   * GPIO pins can be configured to be input or output
   * Output values are writable/readable
