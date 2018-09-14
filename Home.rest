@@ -91,6 +91,7 @@ From hardware point of view exits following options :
 
 Relay
 ''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+
 see `Hardware-Relay`_
 
 
