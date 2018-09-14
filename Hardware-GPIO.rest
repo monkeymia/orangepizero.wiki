@@ -399,6 +399,7 @@ libgpiod
 test code (python bindings) :
 
 :: 
+
         info = g.get_output_value (chip_number, line_number)
         for i in range (5) : 
             info = g.set_output_value (chip_number, line_number, 1)
