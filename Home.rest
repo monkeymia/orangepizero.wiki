@@ -116,4 +116,5 @@ More information :
 .. _Initial-Setup-of-hardware-with-Armbian: Initial-Setup-of-hardware-with-Armbian
 .. _Linux-System-Information : Linux-System-Information
 .. _Hardware-GPIO : Hardware-GPIO
+.. _Hardware-Relay : Hardware-Relay
 
