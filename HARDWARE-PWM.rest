@@ -1,0 +1,22 @@
+Pulse Width Modulation (PWM)
+==============================================================================
+
+Introduction
+------------------------------------------------------------------------------
+The H3 CPU has three Pulse Width Modulation output signals:
+
+===== ====== ========= ====== =================================
+Name  PIN    Function2 Func3  Comment
+===== ====== ========= ====== =================================
+S_PWM PL10   S_PWM     None   connected to PWR-LED
+PWM0  PA5    UART0_RX  PWM0   Exposed at UART (Debug) J3 pin2
+PWM1  PA6    SIM_PREN  PWM1   Exposted at connector pin 7
+===== ====== ========= ====== =================================
+
+
+
+MISC
+------------------------------------------------------------------------------
+
+* https://github.com/iboguslavsky/pwm-sunxi-opi0
+
