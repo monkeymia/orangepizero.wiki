@@ -13,6 +13,25 @@ PWM0  PA5    UART0_RX  PWM0   Exposed at UART (Debug) J3 pin2
 PWM1  PA6    SIM_PREN  PWM1   Exposted at connector pin 7
 ===== ====== ========= ====== =================================
 
+The PWM divider divides the clock (24MHz) by 1~4096 according to 
+the PWM register values.
+
+
+Armbian Overlay
+------------------------------------------------------------------------------
+
+https://github.com/armbian/sunxi-DT-overlays/blob/master/sun8i-h3/README.sun8i-h3-overlays
+
+::
+  
+  overlays=pwm
+   
+Activates hardware PWM controller
+
+PWM pin: PA5
+
+Pin PA5 is used as UART0 RX by default, so if this overlay is activated,
+UART0 and kernel console on ttyS0 will be disabled
 
 
 MISC
