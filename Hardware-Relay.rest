@@ -46,14 +46,15 @@ From left to right:
 * IN7: Signal(LOW Level) triggering terminal 7 of relay module
 * IN8: Signal(LOW Level) triggering terminal 8 of relay module
 * VCC: Connected to positive supply voltage (supply power according to relay voltage)
+  power supply control signals
 
 ON the right: 
-* GND  (Ground of VCC-RY)
-* VCC  (power supply)
-* JD-VCC  (power supply coil)
+* GND  (Ground of JD-VCC)
+* VCC  (Power supply control signals)
+* JD-VCC  (Relay Power Supply)
 
-Per default is a jumper between VCC and JD-VCC. VCC is the power supply 
-of the optocoupler. The jumpers removes the isolation (and more noise from coil).
+Per default is a jumper between VCC and JD-VCC. 
+The jumpers removes the isolation (and more noise from coil).
 
 Connection (Variant with Optocoupler and external Power Supply) :
 
@@ -63,14 +64,7 @@ Connection (Variant with Optocoupler and external Power Supply) :
 * Connect GPIO to a IN 
 * Note: DO NOT connect GND from the Relay Module to your Orange PI
 
-
-
-
-
-
-
-
-Signals
+Depending on the version the board could be triggering on high or low signal.
 
 * High Level: Triggered at high level means a forward voltage exists 
   between signal triggering terminal (INx) and negative supply voltage. 
@@ -78,8 +72,9 @@ Signals
 * Low Level: triggering terminal (INx) and negative supply voltage is 0V, 
   or the voltage at the triggering terminal is lower than positive supply voltage.
 
+In other words:
 
-
+.. image:: https://github.com/monkeymia/orangepizero/wiki/relais_schematic.jpg
 
 
 Misc
