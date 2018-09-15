@@ -38,3 +38,8 @@ CPU H3 Datasheet
 * Software/Hardware Flow Control
 * Interrupt support for FIFOs, Status Change
 
+Misc
+----------------------------------------------------------------------------
+
+* https://linux.die.net/man/8/ser2net
+* Google Javascript terminal emulation: hterm
