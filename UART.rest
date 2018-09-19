@@ -48,6 +48,13 @@ https://github.com/torvalds/linux/blob/master/arch/arm/boot/dts/sun8i-h2-plus-or
 		stdout-path = "serial0:115200n8";
 	};
 
+Python
+----------------------------------------------------------------------------
+
+::
+
+ sudo apt-get install python3-serial
+
 Misc
 ----------------------------------------------------------------------------
 
