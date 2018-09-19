@@ -76,6 +76,23 @@ In other words:
 
 .. image:: https://github.com/monkeymia/orangepizero/wiki/relais_schematic.jpg
 
+
+optocoupler
+------------------------------------------------------------------------------
+
+label:
+
+::
+    
+  +-=---=-+ 
+  | B7301 |
+  |  817C |
+  | *   G |
+  +-=---=-+ 
+
+* pin1 indication (*)
+* location of pin (=)
+
 Operation Time Measurement
 ------------------------------------------------------------------------------
 
