@@ -76,9 +76,26 @@ In other words:
 
 .. image:: https://github.com/monkeymia/orangepizero/wiki/relais_schematic.jpg
 
+Operation Time Measurement
+------------------------------------------------------------------------------
+
+According to datasheet max 10msec. 
+
+Setup:
+* Put 5V at root of output
+* Measure time difference between state change at control signal (input) 
+  and output
+
+Explanation of image below :
+* Green: input (change of at low switches contact (yellow))
+* Yellow: Output
+* delay : approx 5msec
+
+.. image:: https://github.com/monkeymia/orangepizero/wiki/relais_state_change.jpg
 
 Misc
 ------------------------------------------------------------------------------
 
 * http://wiki.sunfounder.cc/index.php?title=8_Channel_5V_Relay_Module
 
+ 
