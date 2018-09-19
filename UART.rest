@@ -38,6 +38,16 @@ CPU H3 Datasheet
 * Software/Hardware Flow Control
 * Interrupt support for FIFOs, Status Change
 
+Kernel
+----------------------------------------------------------------------------
+https://github.com/torvalds/linux/blob/master/arch/arm/boot/dts/sun8i-h2-plus-orangepi-zero.dts
+
+::
+
+	chosen {
+		stdout-path = "serial0:115200n8";
+	};
+
 Misc
 ----------------------------------------------------------------------------
 
