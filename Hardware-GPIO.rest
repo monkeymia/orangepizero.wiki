@@ -319,18 +319,18 @@ Official Layout
 Pin      Function  Ball  Comment
 ======== ========= ===== =============================================
 CON5-P01 5V
-CON5-P03 GND
-CON5-P05 USB-DM2   A8    A I/O 
-CON5-P07 USB-DP2   A7    A I/O 
-CON5-P09 USB-DM3   B9    A I/O 
-CON5-P11 USB-DP3   B8    A I/O 
-CON5-P13 LINEOUTR  Y4    A O Line-OUT Right Channel Output
-CON5-P15 LINEOUTL  AA3   A O Line-OUT Left Channel Output
-CON5-P17 TV-OUT    F10   A 
-CON5-P19 MIC-BIAS  W3    A O Bias voltage output for main microphone
-CON5-P21 MIC1P     W2    A I First microphone positive input
-CON5-P23 MIC1N     Y1    A I First microphone negative input 
-CON5-P25 IR-RX     U2    PL11  S_CIR_RX/S_PL_EINT12
+CON5-P02 GND
+CON5-P03 USB-DM2   A8    A I/O 
+CON5-P04 USB-DP2   A7    A I/O 
+CON5-P05 USB-DM3   B9    A I/O 
+CON5-P06 USB-DP3   B8    A I/O 
+CON5-P07 LINEOUTR  Y4    A O Line-OUT Right Channel Output
+CON5-P08 LINEOUTL  AA3   A O Line-OUT Left Channel Output
+CON5-P09 TV-OUT    F10   A 
+CON5-P10 MIC-BIAS  W3    A O Bias voltage output for main microphone
+CON5-P11 MIC1P     W2    A I First microphone positive input
+CON5-P12 MIC1N     Y1    A I First microphone negative input 
+CON5-P13 IR-RX     U2    PL11  S_CIR_RX/S_PL_EINT12
 ======== ========= ===== =============================================
 
 Pin Characteristics
