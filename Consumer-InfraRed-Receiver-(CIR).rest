@@ -1,4 +1,4 @@
-InfraRed Receiver (CIR)
+Consumer InfraRed Receiver (CIR)
 ============================================================================
 
 CPU H3 Datasheet
@@ -10,7 +10,9 @@ CPU H3 Datasheet
 * Support CIR for remote control
 * 64x8 bits FIFO data buffer (MSbit indicates polarity, 7bit length)
 * Programmable FIFO thresholds (to reduce noise)
-
+* Note:Consumer Infrared != Serial Infrared (SIR like UART)
+* Typically Remote frequenzy 38kHz: The frequency is a fraction 
+  (1, 64, 128, 256, 512) of ir_clk.
 
 Hardware
 ----------------------------------------------------------------------------
