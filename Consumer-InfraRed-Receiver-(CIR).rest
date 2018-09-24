@@ -100,7 +100,23 @@ Software
   sudo apt install lirc-compat-remotes
   sudo apt install ir-keytable
 
+configure all protocols : 
 
+::
+
+  ir-keytable -c -p all
+
+capture : 
+
+::
+
+  irrecord /dev/lirc0
+
+test
+
+::
+
+  evtest /dev/input/event0
   
 
 Configuration
