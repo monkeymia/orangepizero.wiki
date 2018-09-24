@@ -31,6 +31,90 @@ Overlay:
 
   CIR pin: PL11
 
+from Kernel point of view a consumer infrared is like a keyboard. The lirc driver 
+maps scan-codes to keys.
+
+After reboot the kernel module "sunxi_cir" is loaded (double check with lsmod).
+It seems, lirc is installed per default. 
+
+find the input device :
+
+::
+
+  demonstrator@orangepizero:~$ cat /proc/bus/input/devices
+  I: Bus=0019 Vendor=0001 Product=0001 Version=0100
+  N: Name="sunxi-ir"
+  P: Phys=sunxi-ir/input0
+  S: Sysfs=/devices/platform/soc/1f02000.ir/rc/rc0/input0
+  U: Uniq=
+  H: Handlers=kbd event0
+  B: PROP=0
+  B: EV=100013
+  B: KEY=1000000 0 0 0 0
+  B: MSC=10
+
+
+:: 
+
+  demonstrator@orangepizero:~$ dmesg | grep IR
+  [    6.752698] lirc_dev: IR Remote Control driver registered, major 243
+  [    6.767893] IR LIRC bridge handler initialized
+  [    6.769268] Registered IR keymap rc-empty
+  [    6.779671] sunxi-ir 1f02000.ir: initialized sunXi IR driver
+
+
+Depending on whether lirc is used or not application will get data either 
+from the input layer (/dev/input/event0) or from LIRC (/var/run/lirc/lircd).
+
+
+The device should also be available in /sys/class/rc/, usually as rc0:
+
+::
+
+  cat /sys/class/rc/rc0/protocols
+  rc-5 nec rc-6 jvc sony rc-5-sz sanyo sharp mce_kbd xmp [lirc]
+  demonstrator@orangepizero:~$
+
+Note: Since no known keys exist evtest will not print something. 
+
+Note: It seems kernel creates device /dev/lirc0
+The tool "mode2" show kernel output available for LIRC drivers:
+
+:: 
+
+  ls /dev/lirc0
+  # if the above command runs and waits then press any key in your IR remote pointing it to the OPi IR Receiver
+  mode2 -d /dev/lirc0
+  code: 0x0c775300500300014003000090060001
+  code: 0x40030000500300014003000048030001
+  code: 0x40030000480300014003000050030001
+
+
+
+Software 
+------------------------------------------------------------------------------
+
+::
+
+  sudo apt install lirc
+  sudo apt install lirc-compat-remotes
+  sudo apt install ir-keytable
+
+
+  
+
+Configuration
+------------------------------------------------------------------------------
+
+* evtest
+  print events
+
+* irrecord 
+  This program will record the signals from your remote control and create a config file for lircd
+
+* ir-keytable
+  a swiss-knife tool to handle Remote Controllers
+
 
 
 Misc
