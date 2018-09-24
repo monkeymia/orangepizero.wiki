@@ -11,6 +11,7 @@ CPU H3 Datasheet
 * 64x8 bits FIFO data buffer (MSbit indicates polarity, 7bit length)
 * Programmable FIFO thresholds (to reduce noise)
 
+
 Hardware
 ----------------------------------------------------------------------------
 
