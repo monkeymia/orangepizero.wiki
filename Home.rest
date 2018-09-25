@@ -104,6 +104,11 @@ Minimal Debian based Linux with powerful configurator and software installer.
 
 Homepage: https://www.armbian.com/orange-pi-zero/
 
+Status Matrix of the orangepi specific hardware support:
+
+* https://linux-sunxi.org/Linux_mainlining_effort#Status_Matrix
+
+
 More information : 
 
 *  `Initial-Setup-of-hardware-with-Armbian`_
