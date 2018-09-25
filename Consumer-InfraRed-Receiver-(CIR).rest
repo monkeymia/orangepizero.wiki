@@ -75,6 +75,24 @@ The device should also be available in /sys/class/rc/, usually as rc0:
   rc-5 nec rc-6 jvc sony rc-5-sz sanyo sharp mce_kbd xmp [lirc]
   demonstrator@orangepizero:~$
 
+It seems ir-keytable print a lot helpful information: 
+
+::
+
+  demonstrator@orangepizero:~$ ir-keytable
+  Found /sys/class/rc/rc0/ (/dev/input/event0) with:
+        Driver: sunxi-ir, table: rc-empty
+        lirc device: /dev/lirc0
+        Supported protocols: lirc rc-5 rc-5-sz jvc sony nec sanyo mce_kbd rc-6 sharp xmp
+        Enabled protocols: lirc
+        Name: sunxi-ir
+        bus: 25, vendor/product: 0001:0001, version: 0x0100
+        Repeat delay = 500 ms, repeat period = 125 ms
+  demonstrator@orangepizero:~$
+
+
+
+
 Note: Since no known keys exist evtest will not print something. 
 
 Note: It seems kernel creates device /dev/lirc0
