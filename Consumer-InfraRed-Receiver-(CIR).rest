@@ -19,8 +19,14 @@ Hardware
 
 Pin exposed at 13 pin connector (IR-RX PL11)
 
-Kernel
+Software
 ----------------------------------------------------------------------------
+
+::
+
+  sudo apt install lirc
+  sudo apt install lirc-compat-remotes
+  sudo apt install ir-keytable
 
 Overlay: 
 
@@ -90,11 +96,6 @@ It seems ir-keytable print a lot helpful information:
         Repeat delay = 500 ms, repeat period = 125 ms
   demonstrator@orangepizero:~$
 
-
-
-
-Note: Since no known keys exist evtest will not print something. 
-
 Note: It seems kernel creates device /dev/lirc0
 The tool "mode2" show kernel output available for LIRC drivers:
 
@@ -103,51 +104,73 @@ The tool "mode2" show kernel output available for LIRC drivers:
   ls /dev/lirc0
   # if the above command runs and waits then press any key in your IR remote pointing it to the OPi IR Receiver
   mode2 -d /dev/lirc0
+  Using driver devinput on device /dev/lirc0
   code: 0x0c775300500300014003000090060001
   code: 0x40030000500300014003000048030001
   code: 0x40030000480300014003000050030001
 
 
-
-Software 
-------------------------------------------------------------------------------
+This line actually makes no sense:
 
 ::
 
-  sudo apt install lirc
-  sudo apt install lirc-compat-remotes
-  sudo apt install ir-keytable
+  Using driver devinput on device /dev/lirc0
 
-configure all protocols : 
+The devinput driver requires a device in the /dev/input directory, whereas the 
+default driveruses a /dev/lirc* device like /dev/lirc0.
+
+Changing to default provides expected output:
 
 ::
 
-  ir-keytable -c -p all
+  demonstrator@orangepizero:~$ mode2 -d /dev/lirc0
+  Using driver default on device /dev/lirc0
+  Trying device: /dev/lirc0
+  Using device: /dev/lirc0
+  space 16777215
+  pulse 9032
+  space 4416
+  pulse 640
+  space 1608
+  pulse 632
+  space 488
 
-capture : 
+  demonstrator@orangepizero:~$ mode2 -d /dev/lirc0 --raw
+  Using raw access on device /dev/lirc0
+  Using device: /dev/lirc/0
+  code: 0xffffff00
+  code: 0x48230001
+  code: 0x40110000
+  code: 0x78020001
+  code: 0x48060000
+  code: 0x80020001
+  code: 0xe8010000
+
+The general solution is to capture the codes of your remote : 
+
 
 ::
 
   irrecord /dev/lirc0
+  cp *.conf /etc/lirc/lircd.conf.d/
 
-test
+Note: Syntax errors are ignored fail silent. It seems irrecord writes two intead 
+of one value - remove it manually.
+
+
+Test:
 
 ::
 
-  evtest /dev/input/event0
-  
+  sudo irw /run/lirc/lircd
 
-Configuration
-------------------------------------------------------------------------------
 
-* evtest
-  print events
+If it does not work read debug/log/status output of lirc deamon :
 
-* irrecord 
-  This program will record the signals from your remote control and create a config file for lircd
+::
 
-* ir-keytable
-  a swiss-knife tool to handle Remote Controllers
+  sudo /etc/init.d/lircd status
+
 
 
 
