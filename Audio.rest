@@ -28,6 +28,9 @@ Activates SPDIF/Toslink audio output
 SPDIF pin: PA17
 
 
+Note: In case of Orange Pi Zero PA17 is wired to the red LED.
+
+
 Audio Codec
 ------------------------------------------------------------------------------
 H3 Datsheet: The Audio Codec module provides a stereo DAC for playback and 
