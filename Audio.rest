@@ -40,7 +40,8 @@ a stero ADC for recording.
 * Mic (First, Second)
 * Line OUT (Left, Right)
 
-In case of Orange Pi Zero: 
+In case of Orange Pi Zero:
+ 
 * Line IN is not connected
 * MIC2 is not connected
 * LINE out, MIC1 are routed to 13 pin header.
