@@ -1,0 +1,63 @@
+Audio
+==============================================================================
+
+One Wire Audio" (OWA); SPDIF
+------------------------------------------------------------------------------
+The H3 CPU has a "One Wire Audio" (OWA) module. 
+It provides a serial bus interface for audio data between system. 
+The interface is widely used for consumer audio connect (SPDIF). 
+
+======== ====== ========= ====== =================================
+Name     PIN    Function2 Func3  Comment
+======== ====== ========= ====== =================================
+OWA_DOUT PA17   -         -      connected to STATUS-LED
+======== ====== ========= ====== =================================
+
+
+Armbian Overlay
+''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+
+https://github.com/armbian/sunxi-DT-overlays/blob/master/sun8i-h3/README.sun8i-h3-overlays
+
+::
+  
+  overlays=spdif-out
+   
+Activates SPDIF/Toslink audio output
+
+SPDIF pin: PA17
+
+
+Audio Codec
+------------------------------------------------------------------------------
+H3 Datsheet: The Audio Codec module provides a stereo DAC for playback and 
+a stero ADC for recording. 
+
+* Line IN (Left, Right) 
+* Mic (First, Second)
+* Line OUT (Left, Right)
+
+In case of Orange Pi Zero: 
+* Line IN is not connected
+* MIC2 is not connected
+* LINE out, MIC1 are routed to 13 pin header.
+
+
+Armbian Overlay
+''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+
+https://github.com/armbian/sunxi-DT-overlays/blob/master/sun8i-h3/README.sun8i-h3-overlays
+
+::
+  
+  overlays=analog-codec
+
+Activates SoC analog codec driver that provides Line Out and Mic In functionality
+
+
+
+MISC
+------------------------------------------------------------------------------
+
+* https://github.com/iboguslavsky/pwm-sunxi-opi0
+
