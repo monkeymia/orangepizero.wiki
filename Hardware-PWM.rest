@@ -33,6 +33,26 @@ PWM pin: PA5
 Pin PA5 is used as UART0 RX by default, so if this overlay is activated,
 UART0 and kernel console on ttyS0 will be disabled
 
+Linux SysFS interface
+------------------------------------------------------------------------------
+
+::
+
+  demonstrator@orangepizero:~$ ls /sys/class/pwm/pwmchip0
+  device  export  npwm  power  subsystem  uevent  unexport
+  demonstrator@orangepizero:/sys/class/pwm/pwmchip0$ cat npwm
+  1
+  demonstrator@orangepizero:/sys/class/pwm/pwmchip0$ ls pwm0/
+  capture  duty_cycle  enable  period  polarity  power  uevent
+  demonstrator@orangepizero:/sys/class/pwm/pwmchip0$ cat  pwm0/duty_cycle
+  0
+  demonstrator@orangepizero:/sys/class/pwm/pwmchip0$ cat  pwm0/period
+  168
+  demonstrator@orangepizero:/sys/class/pwm/pwmchip0$ cat  pwm0/polarity
+  inversed
+  demonstrator@orangepizero:/sys/class/pwm/pwmchip0$ cat  pwm0/capture
+  cat: pwm0/capture: Function not implemented
+  demonstrator@orangepizero:/sys/class/pwm/pwmchip0$
 
 MISC
 ------------------------------------------------------------------------------
